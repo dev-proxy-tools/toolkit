@@ -218,7 +218,7 @@
     "prefix": "devproxy-plugin-api-center-minimal-permissions",
     "body": [
       "{",
-      "\t\"name\": \"ApiCenterOnboardingPlugin\",",
+      "\t\"name\": \"ApiCenterMinimalPermissionsPlugin\",",
       "\t\"enabled\": true,",
       "\t\"pluginPath\": \"~appFolder/plugins/DevProxy.Plugins.dll\",",
       "\t\"configSection\": \"apiCenterMinimalPermissionsPlugin\"",
@@ -573,6 +573,17 @@
       "}"
     ],
     "description": "GraphMinimalPermissionsPlugin config section"
+  },
+  "GraphMissingPermissionsGuidancePlugin": {
+    "prefix": "devproxy-plugin-graph-missing-permissions-guidance",
+    "body": [
+      "{",
+      "\t\"name\": \"GraphMissingPermissionsGuidancePlugin\",",
+      "\t\"enabled\": true,",
+      "\t\"pluginPath\": \"~appFolder/plugins/DevProxy.Plugins.dll\"",
+      "}"
+    ],
+    "description": "GraphMissingPermissionsGuidancePlugin instance"
   },
   "GraphMockResponsePlugin": {
     "prefix": "devproxy-plugin-graph-mock-response",
@@ -1044,6 +1055,28 @@
     ],
     "description": "OpenAIUsageDebuggingPlugin instance"
   },
+  "OpenApiMockResponsePlugin": {
+    "prefix": "devproxy-plugin-open-api-mock-response",
+    "body": [
+      "{",
+      "\t\"name\": \"OpenApiMockResponsePlugin\",",
+      "\t\"enabled\": true,",
+      "\t\"pluginPath\": \"~appFolder/plugins/DevProxy.Plugins.dll\",",
+      "\t\"configSection\": \"openApiMock\"",
+      "}"
+    ],
+    "description": "OpenApiMockResponsePlugin instance"
+  },
+  "OpenApiMockResponsePluginConfig": {
+    "prefix": "devproxy-plugin-open-api-mock-response-config",
+    "body": [
+      "\"openApiMock\": {",
+      "\t\"\\$schema\": \"https://raw.githubusercontent.com/dotnet/dev-proxy/main/schemas/v4.1.0/openapimockresponseplugin.schema.json\",",
+      "\t\"specFile\": \"openapi.yaml\"",
+      "}"
+    ],
+    "description": "OpenApiMockResponsePlugin config section"
+  },
   "OpenApiSpecGeneratorPlugin": {
     "prefix": "devproxy-plugin-open-api-spec-generator",
     "body": [
@@ -1066,6 +1099,31 @@
       "}"
     ],
     "description": "OpenApiSpecGeneratorPlugin config section"
+  },
+  "OpenApiValidationPlugin": {
+    "prefix": "devproxy-plugin-open-api-validation",
+    "body": [
+      "{",
+      "\t\"name\": \"OpenApiValidationPlugin\",",
+      "\t\"enabled\": true,",
+      "\t\"pluginPath\": \"~appFolder/plugins/DevProxy.Plugins.dll\",",
+      "\t\"configSection\": \"openApiValidationPlugin\"",
+      "}"
+    ],
+    "description": "OpenApiValidationPlugin instance"
+  },
+  "OpenApiValidationPluginConfig": {
+    "prefix": "devproxy-plugin-open-api-validation-config",
+    "body": [
+      "\"openApiValidationPlugin\": {",
+      "\t\"\\$schema\": \"https://raw.githubusercontent.com/dotnet/dev-proxy/main/schemas/v4.1.0/openapivalidationplugin.schema.json\",",
+      "\t\"specFiles\": [",
+      "\t\t\"api.yaml\"",
+      "\t],",
+      "\t\"reportUnmatchedRequests\": false",
+      "}"
+    ],
+    "description": "OpenApiValidationPlugin config section"
   },
   "RateLimitingPlugin": {
     "prefix": "devproxy-plugin-rate-limiting",

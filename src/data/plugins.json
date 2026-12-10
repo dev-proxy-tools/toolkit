@@ -94,6 +94,9 @@
         "required": false
       }
     },
+    "GraphMissingPermissionsGuidancePlugin": {
+      "instance": "devproxy-plugin-graph-missing-permissions-guidance"
+    },
     "GraphMockResponsePlugin": {
       "instance": "devproxy-plugin-graph-mock-response",
       "config": {
@@ -214,6 +217,14 @@
     "OpenAIUsageDebuggingPlugin": {
       "instance": "devproxy-plugin-openai-usage-debugging"
     },
+    "OpenApiMockResponsePlugin": {
+      "instance": "devproxy-plugin-open-api-mock-response",
+      "config": {
+        "name": "devproxy-plugin-open-api-mock-response-config",
+        "required": true
+      },
+      "usesLanguageModel": true
+    },
     "OpenApiSpecGeneratorPlugin": {
       "instance": "devproxy-plugin-open-api-spec-generator",
       "config": {
@@ -221,6 +232,13 @@
         "required": false
       },
       "usesLanguageModel": true
+    },
+    "OpenApiValidationPlugin": {
+      "instance": "devproxy-plugin-open-api-validation",
+      "config": {
+        "name": "devproxy-plugin-open-api-validation-config",
+        "required": true
+      }
     },
     "RateLimitingPlugin": {
       "instance": "devproxy-plugin-rate-limiting",
@@ -321,6 +339,10 @@
       "name": "Graph Minimal Permissions Guidance Plugin",
       "url": "https://learn.microsoft.com/microsoft-cloud/dev/dev-proxy/technical-reference/graphminimalpermissionsguidanceplugin"
     },
+    "GraphMissingPermissionsGuidancePlugin": {
+      "name": "Graph Missing Permissions Guidance Plugin",
+      "url": "https://learn.microsoft.com/microsoft-cloud/dev/dev-proxy/technical-reference/graphmissingpermissionsguidanceplugin"
+    },
     "GraphMockResponsePlugin": {
       "name": "Graph Mock Response Plugin",
       "url": "https://learn.microsoft.com/microsoft-cloud/dev/dev-proxy/technical-reference/graphmockresponseplugin"
@@ -405,9 +427,17 @@
       "name": "OpenAI Usage Debugging Plugin",
       "url": "https://learn.microsoft.com/microsoft-cloud/dev/dev-proxy/technical-reference/openaiusagedebuggingplugin"
     },
+    "OpenApiMockResponsePlugin": {
+      "name": "Open API Mock Response Plugin",
+      "url": "https://learn.microsoft.com/microsoft-cloud/dev/dev-proxy/technical-reference/openapimockresponseplugin"
+    },
     "OpenApiSpecGeneratorPlugin": {
       "name": "Open API Spec Generator Plugin",
       "url": "https://learn.microsoft.com/microsoft-cloud/dev/dev-proxy/technical-reference/openapispecgeneratorplugin"
+    },
+    "OpenApiValidationPlugin": {
+      "name": "Open API Validation Plugin",
+      "url": "https://learn.microsoft.com/microsoft-cloud/dev/dev-proxy/technical-reference/openapivalidationplugin"
     },
     "RateLimitingPlugin": {
       "name": "Rate Limiting Plugin",

@@ -7,11 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note**: odd version numbers, for example, `0.13.0`, are not included in this changelog. They are used to test the new features and fixes before the final release.
 
-## [1.41.1] - Unreleased
+## [1.42.0] - 2026-12-10
+
+### Added:
+
+- Snippets: `GraphMissingPermissionsGuidancePlugin` instance in JSON and YAML, with documentation links
+- Snippets: `OpenApiMockResponsePlugin` instance and config section in JSON and YAML, with documentation links and configuration diagnostics
+- Snippets: `OpenApiValidationPlugin` instance and config section in JSON and YAML, with documentation links and configuration diagnostics
 
 ### Changed:
 
 - Snippets: All snippets that reference schemas updated to use `v4.1.0` schema
+
+### Fixed:
+
+- Snippets: `ApiCenterMinimalPermissionsPlugin` instance now uses the correct plugin name instead of `ApiCenterOnboardingPlugin` in JSON and YAML
 
 ## [1.40.0] - 2026-10-29
 

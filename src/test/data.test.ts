@@ -3,6 +3,8 @@
  * Tests for plugin data utility functions.
  */
 import * as assert from 'assert';
+import jsonSnippets from '../snippets/json-snippets.json';
+import yamlSnippets from '../snippets/yaml-snippets.json';
 import {
   getPluginNames,
   isKnownPlugin,
@@ -116,6 +118,70 @@ suite('pluginSnippets', () => {
       );
     }
   });
+
+  const snippetCollections: [string, Record<string, { prefix: string; body: string[] }>][] = [
+    ['JSON', jsonSnippets],
+    ['YAML', yamlSnippets],
+  ];
+
+  for (const [language, snippets] of snippetCollections) {
+    test(`should expand new and corrected ${language} plugin instances from metadata`, () => {
+      for (const name of [
+        'ApiCenterMinimalPermissionsPlugin',
+        'GraphMissingPermissionsGuidancePlugin',
+        'OpenApiMockResponsePlugin',
+        'OpenApiValidationPlugin',
+      ]) {
+        const metadata = pluginSnippets[name];
+        assert.ok(metadata, `${name} should be registered`);
+        const snippet = Object.values(snippets).find(s => s.prefix === metadata.instance);
+        assert.ok(snippet, `${name} should have a ${language} instance snippet`);
+        const body = snippet.body.join('\n');
+        const emittedName = language === 'JSON'
+          ? JSON.parse(body).name
+          : body.match(/^- name: (\w+)$/m)?.[1];
+        assert.strictEqual(emittedName, name);
+        assert.ok(getPluginDocUrl(name), `${name} should have documentation`);
+      }
+    });
+  }
+
+  for (const [name, property] of [
+    ['OpenApiMockResponsePlugin', 'specFile'],
+    ['OpenApiValidationPlugin', 'specFiles'],
+  ]) {
+    test(`should provide linked JSON and YAML configuration snippets for ${name}`, () => {
+      const metadata = pluginSnippets[name];
+      assert.ok(metadata?.config?.required, `${name} should require configuration`);
+      const jsonInstance = Object.values(jsonSnippets).find(s => s.prefix === metadata.instance);
+      const yamlInstance = Object.values(yamlSnippets).find(s => s.prefix === metadata.instance);
+      const jsonConfig = Object.values(jsonSnippets).find(s => s.prefix === metadata.config?.name);
+      const yamlConfig = Object.values(yamlSnippets).find(s => s.prefix === metadata.config?.name);
+      assert.ok(jsonInstance && yamlInstance && jsonConfig && yamlConfig);
+
+      const section: string = JSON.parse(jsonInstance.body.join('\n')).configSection;
+      const config: Record<string, Record<string, unknown>> = JSON.parse(
+        `{${jsonConfig.body.join('\n').replace(/\\\$/g, '$')}}`
+      );
+      assert.ok(config[section], 'Instance should reference the supplied config section');
+      assert.ok(config[section][property], `Configuration should include ${property}`);
+      assert.strictEqual(
+        config[section].$schema,
+        `https://raw.githubusercontent.com/dotnet/dev-proxy/main/schemas/v4.1.0/${name.toLowerCase()}.schema.json`
+      );
+      assert.ok(yamlInstance.body.includes(`  configSection: ${section}`));
+      assert.strictEqual(yamlConfig.body[0], `${section}:`);
+      const specFiles = config[section][property];
+      if (Array.isArray(specFiles)) {
+        assert.ok(yamlConfig.body.includes(`  ${property}:`));
+        for (const specFile of specFiles) {
+          assert.ok(yamlConfig.body.includes(`    - ${specFile}`));
+        }
+      } else {
+        assert.ok(yamlConfig.body.includes(`  ${property}: ${specFiles}`));
+      }
+    });
+  }
 });
 
 suite('pluginDocs', () => {

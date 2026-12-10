@@ -212,7 +212,7 @@
   "ApiCenterMinimalPermissionsPlugin": {
     "prefix": "devproxy-plugin-api-center-minimal-permissions",
     "body": [
-      "- name: ApiCenterOnboardingPlugin",
+      "- name: ApiCenterMinimalPermissionsPlugin",
       "  enabled: true",
       "  pluginPath: \"~appFolder/plugins/DevProxy.Plugins.dll\"",
       "  configSection: apiCenterMinimalPermissionsPlugin"
@@ -492,6 +492,15 @@
       "  type: delegated"
     ],
     "description": "GraphMinimalPermissionsPlugin config section"
+  },
+  "GraphMissingPermissionsGuidancePlugin": {
+    "prefix": "devproxy-plugin-graph-missing-permissions-guidance",
+    "body": [
+      "- name: GraphMissingPermissionsGuidancePlugin",
+      "  enabled: true",
+      "  pluginPath: \"~appFolder/plugins/DevProxy.Plugins.dll\""
+    ],
+    "description": "GraphMissingPermissionsGuidancePlugin instance"
   },
   "GraphMockResponsePlugin": {
     "prefix": "devproxy-plugin-graph-mock-response",
@@ -876,6 +885,24 @@
     ],
     "description": "OpenAIUsageDebuggingPlugin instance"
   },
+  "OpenApiMockResponsePlugin": {
+    "prefix": "devproxy-plugin-open-api-mock-response",
+    "body": [
+      "- name: OpenApiMockResponsePlugin",
+      "  enabled: true",
+      "  pluginPath: \"~appFolder/plugins/DevProxy.Plugins.dll\"",
+      "  configSection: openApiMock"
+    ],
+    "description": "OpenApiMockResponsePlugin instance"
+  },
+  "OpenApiMockResponsePluginConfig": {
+    "prefix": "devproxy-plugin-open-api-mock-response-config",
+    "body": [
+      "openApiMock:",
+      "  specFile: openapi.yaml"
+    ],
+    "description": "OpenApiMockResponsePlugin config section"
+  },
   "OpenApiSpecGeneratorPlugin": {
     "prefix": "devproxy-plugin-open-api-spec-generator",
     "body": [
@@ -894,6 +921,26 @@
       "  specFormat: Json"
     ],
     "description": "OpenApiSpecGeneratorPlugin config section"
+  },
+  "OpenApiValidationPlugin": {
+    "prefix": "devproxy-plugin-open-api-validation",
+    "body": [
+      "- name: OpenApiValidationPlugin",
+      "  enabled: true",
+      "  pluginPath: \"~appFolder/plugins/DevProxy.Plugins.dll\"",
+      "  configSection: openApiValidationPlugin"
+    ],
+    "description": "OpenApiValidationPlugin instance"
+  },
+  "OpenApiValidationPluginConfig": {
+    "prefix": "devproxy-plugin-open-api-validation-config",
+    "body": [
+      "openApiValidationPlugin:",
+      "  specFiles:",
+      "    - api.yaml",
+      "  reportUnmatchedRequests: false"
+    ],
+    "description": "OpenApiValidationPlugin config section"
   },
   "RateLimitingPlugin": {
     "prefix": "devproxy-plugin-rate-limiting",

@@ -1,7 +1,7 @@
 # Dev Proxy Toolkit
 
 <!-- Update version badges when releasing: Stable = last published release, Pre-release = current manifest version -->
-[![Stable Version](https://img.shields.io/badge/Stable-v1.40.0-007ACC)](https://marketplace.visualstudio.com/items?itemName=garrytrinder.dev-proxy-toolkit) [![Pre-release Version](https://img.shields.io/badge/Pre--release-v1.41.0-24bfa5)](https://marketplace.visualstudio.com/items?itemName=garrytrinder.dev-proxy-toolkit) [![Visual Studio Marketplace Installs](https://img.shields.io/visual-studio-marketplace/i/garrytrinder.dev-proxy-toolkit?label=Installs)](https://marketplace.visualstudio.com/items?itemName=garrytrinder.dev-proxy-toolkit)
+[![Stable Version](https://img.shields.io/badge/Stable-v1.42.0-007ACC)](https://marketplace.visualstudio.com/items?itemName=garrytrinder.dev-proxy-toolkit) [![Pre-release Version](https://img.shields.io/badge/Pre--release-v1.41.0-24bfa5)](https://marketplace.visualstudio.com/items?itemName=garrytrinder.dev-proxy-toolkit) [![Visual Studio Marketplace Installs](https://img.shields.io/visual-studio-marketplace/i/garrytrinder.dev-proxy-toolkit?label=Installs)](https://marketplace.visualstudio.com/items?itemName=garrytrinder.dev-proxy-toolkit)
 
 [![Install Stable](https://img.shields.io/badge/VS%20Code-Install_Stable-007ACC?logo=visualstudiocode)](vscode:extension/garrytrinder.dev-proxy-toolkit) [![Install Pre-release](https://img.shields.io/badge/VS%20Code%20Insiders-Install_Pre--release-24bfa5?logo=visualstudiocode)](vscode-insiders:extension/garrytrinder.dev-proxy-toolkit)
 
@@ -94,6 +94,7 @@ Type `devproxy-` to access 100+ snippets in JSON, JSONC, YAML and YML files.
 | `devproxy-plugin-graph-minimal-permissions-guidance-config` | GraphMinimalPermissionsGuidancePlugin config section |
 | `devproxy-plugin-graph-minimal-permissions` | GraphMinimalPermissionsPlugin instance |
 | `devproxy-plugin-graph-minimal-permissions-config` | GraphMinimalPermissionsPlugin config section |
+| `devproxy-plugin-graph-missing-permissions-guidance` | GraphMissingPermissionsGuidancePlugin instance |
 | `devproxy-plugin-graph-mock-response` | GraphMockResponsePlugin instance |
 | `devproxy-plugin-graph-mock-response-config` | GraphMockResponsePlugin config section |
 | `devproxy-plugin-graph-random-error` | GraphRandomErrorPlugin instance |
@@ -132,8 +133,12 @@ Type `devproxy-` to access 100+ snippets in JSON, JSONC, YAML and YML files.
 | `devproxy-plugin-openai-telemetry` | OpenAITelemetryPlugin instance |
 | `devproxy-plugin-openai-telemetry-config` | OpenAITelemetryPlugin config section |
 | `devproxy-plugin-openai-usage-debugging` | OpenAIUsageDebuggingPlugin instance |
+| `devproxy-plugin-open-api-mock-response` | OpenApiMockResponsePlugin instance |
+| `devproxy-plugin-open-api-mock-response-config` | OpenApiMockResponsePlugin config section |
 | `devproxy-plugin-open-api-spec-generator` | OpenApiSpecGeneratorPlugin instance |
 | `devproxy-plugin-open-api-spec-generator-config` | OpenApiSpecGeneratorPlugin config section |
+| `devproxy-plugin-open-api-validation` | OpenApiValidationPlugin instance |
+| `devproxy-plugin-open-api-validation-config` | OpenApiValidationPlugin config section |
 | `devproxy-plugin-rate-limiting` | RateLimitingPlugin instance |
 | `devproxy-plugin-rate-limiting-config` | RateLimitingPlugin config section |
 | `devproxy-plugin-rate-limiting-file` | Dev Proxy rate limiting file |
